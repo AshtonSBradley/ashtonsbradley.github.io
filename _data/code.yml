@@ -1,11 +1,11 @@
-- name: PhaseSpaceTools.jl
-  url: https://github.com/AshtonSBradley/PhaseSpaceTools.jl
-  description: Sampling quantum phase space distributions
+- name: QuantumPhaseSpace.jl
+  url: https://github.com/AshtonSBradley/QuantumPhaseSpace.jl
+  description: Phase-space sampling for bosonic and fermionic quantum states
   image: phasespacetools-fock.png
-  image_alt: Fock-state Wigner function sampled with PhaseSpaceTools.jl
+  image_alt: Fock-state Wigner function
   language: Julia
-  stars: 7
-  forks: 1
+  stars: 0
+  forks: 0
 
 - name: VortexDistributions.jl
   url: https://github.com/AshtonSBradley/VortexDistributions.jl
