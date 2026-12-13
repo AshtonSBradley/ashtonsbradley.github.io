@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "JEKYLL_ENV=$VERCEL_ENV bundle exec jekyll build",
   "headers": [
     {
       "source": "/(.*)",
