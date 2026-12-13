@@ -1,18 +1,23 @@
 # Quantum Fluids Group
 
-This is the website of our academic research group at University of Otago.
-This website is powered by Jekyll and some Bootstrap, Bootwatch. 
+The University of Otago Quantum Fluids Group website uses Jekyll with Bootstrap and Bootswatch styles.
 
-## Install
+## Local preview
 
-[Clone](https://github.com/AshtonSBradley/) this repository.
+Clone [the repository](https://github.com/AshtonSBradley/ashtonsbradley.github.io). Install [Ruby and Bundler](https://jekyllrb.com/docs/installation/), then run `bundle install` and `bundle exec jekyll serve` in the project directory. Visit [localhost:4000](http://localhost:4000). Analytics only load in production builds.
 
-Install Jekyll (see [here](https://jekyllrb.com/docs/installation/)).
-Go to your folder and run `bundle exec jekyll serve`
-Your demo site is available at [http://localhost:4000](http://localhost:4000)
+## Check the production build
 
-### Local dev
-To run it locally : `bundle exec jekyll serve`
+```sh
+JEKYLL_ENV=production bundle exec jekyll build
+python3 python/check_site.py
+```
+
+The check uses the Python standard library. It checks the built pages, local links, search destinations, excluded files and script policies. Use [bundler-audit](https://github.com/rubysec/bundler-audit) with `bundle audit check --update` to check the locked Ruby dependencies.
+
+Publish only `_site`. Vercel applies the headers in `vercel.json` separately. When updating MathJax, update the versioned script URL and SHA-384 integrity value in `_includes/mathjax.html` and the matching URL in `vercel.json`.
+
+Jekyll runs in safe mode. The legacy CMS interfaces, import utilities and image source folders are excluded from the generated site. Files committed to the public repository remain public even when excluded from the build. Only add material intended for publication.
 
 ## Set-up the content
 
@@ -158,5 +163,6 @@ publications:
 
 ### Project collection
 
-## Search 
-Search index is created using Algolia
+## Search
+
+Jekyll generates `search.json` from `_pages/search.json`. The search dialog loads this index when opened and matches queries in the browser. Edit `_data/navigation.yml` to update the main menu and its corresponding search entries.

@@ -1,0 +1,9 @@
+- { label: Home, url: / }
+- { label: Research, url: /research/ }
+- { label: News, url: /allnews/ }
+- { label: Team, url: /team/ }
+- { label: Join us, url: /openings/ }
+- { label: Publications, url: /publications/ }
+- { label: Talks, url: /talks/ }
+- { label: Theses, url: /theses/ }
+- { label: Code, url: /code/ }

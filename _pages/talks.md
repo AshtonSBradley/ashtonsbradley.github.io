@@ -1,5 +1,6 @@
 ---
-title: "Talks"
+title: "Talks | Quantum Fluids Group"
+excerpt: Talks on turbulence in a quantum gas and nonequilibrium field theory, presented in Padova and Chania.
 layout: textlay
 sitemap: true
 permalink: /talks/

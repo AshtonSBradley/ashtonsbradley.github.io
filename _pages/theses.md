@@ -1,10 +1,12 @@
 ---
 title: "Theses of the group"
-layout: default
+layout: textlay
 sitemap: false
 permalink: /theses/
 ---
 
+
+# Theses
 
 ## PhD theses
 
@@ -12,34 +14,26 @@ permalink: /theses/
 
 <ul>
   {% for thesis in site.data.theses.PhD_theses %}
-  <li><strong>{{ thesis.name }}</strong> ({{ thesis.year }}) : {{ thesis.title }} 
+  <li><strong>{{ thesis.name | escape }}</strong> ({{ thesis.year }}) — {{ thesis.title | escape }}
     {% if thesis.link %}
-    <a href="{{ thesis.link }}">[PDF]</a>
+    <a href="{% include https_url.html url=thesis.link %}">[View record]</a>
     {% endif %}
   </li>
   {% endfor %}
 </ul>
 
-## Master/Hons/Bachelor theses
+## Master’s, Honours and bachelor’s theses
 
 {% for year_group in site.data.theses.internships %}
-#### {{ year_group.year }}
+<h3 id="year-{{ year_group.year }}">{{ year_group.year }}</h3>
 
 <ul>
   {% for thesis in year_group.theses %}
-  <li><strong>{{ thesis.name }}</strong> : {{ thesis.title }} 
+  <li><strong>{{ thesis.name | escape }}</strong> — {{ thesis.title | escape }}
     {% if thesis.link %}
-    <a href="{{ thesis.link }}">[PDF]</a>
+    <a href="{% include https_url.html url=thesis.link %}">[View record]</a>
     {% endif %}
   </li>
   {% endfor %}
 </ul>
 {% endfor %}
-<p class="pb-10">  </p>
-
-<style>
-  .pb-10 {
-    padding-bottom: 1.5em;
-  }
-  </style>
-

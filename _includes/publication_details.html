@@ -1,0 +1,18 @@
+{% for author in publi.authors %}
+  {{- author.name | escape -}}
+  {%- assign orcid_prefix = author.orcid | slice: 0, 18 -%}
+  {%- if orcid_prefix == 'https://orcid.org/' -%}
+    <sup><a href="{{ author.orcid | escape }}" target="_blank" rel="noopener noreferrer" aria-label="ORCID for {{ author.name | escape }}"><i class="ai ai-orcid" aria-hidden="true"></i></a></sup>
+  {%- endif -%}
+  {%- unless forloop.last %}, {% endunless -%}
+{% endfor %}<br>
+{% capture journal_url %}{% include https_url.html url=publi.link.url %}{% endcapture %}
+{% if journal_url != empty %}<a href="{{ journal_url }}" target="_blank" rel="noopener noreferrer">{% endif %}
+  {{ publi.journal | escape }} {{ publi.journal_abbreviation | escape }}
+  <strong>{{ publi.biblio.volume | escape }}</strong>{% if publi.biblio.issue and publi.biblio.issue != empty %}({{ publi.biblio.issue | escape }}){% endif %}{% if publi.biblio.first_page and publi.biblio.first_page != empty %}, {{ publi.biblio.first_page | escape }}{% endif %}
+{% if journal_url != empty %}</a>{% endif %}
+({{ publi.publication_year | escape }})
+{% capture access_url %}{% include https_url.html url=publi.oa_url %}{% endcapture %}
+{% if access_url != empty %}
+  <br><a href="{{ access_url }}" target="_blank" rel="noopener noreferrer"><span class="glyphicon glyphicon-save" aria-hidden="true"></span> Open access</a>
+{% endif %}

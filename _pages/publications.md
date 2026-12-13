@@ -1,54 +1,27 @@
 ---
-title: "Quantum Fluids Group Pubications"
+title: "Publications | Quantum Fluids Group"
 layout: publications
-excerpt: Publications.
+excerpt: Research papers from the Quantum Fluids Group. Browse highlights or filter the full list by year.
 sitemap: false
 permalink: /publications/
 ---
-<div id="top"> </div> 
 # Publications
 
-The <span> <a href="#full-list-of-publications"> <button  class='btn nav-button'> full list </button></a> </span>  is at the end of this page. <br>
-Open access papers are available on **[arXiv](http://arxiv.org/a/bradley_a_1)**.
+[Browse all publications by year](#full-list-of-publications) or [find preprints on arXiv](https://arxiv.org/a/bradley_a_1).
 
 ## Group highlights
 
-
-{% assign number_printed = 0 %}
-{% for highlight in site.data.publications.highlights %}
-{% assign publi = site.data.publications.full_list_openalex | where: "title", highlight.title | first %}
-
-{% assign even_odd = number_printed | modulo: 2 %}
-
-{% if even_odd == 0 %}
-<div class="row">
-{% endif %}
-
-<!-- Highlights -->
-<div markdown="0">
-{% include publication_highlights.html  %}
+<div class="publication-highlights" markdown="0">
+  {% for highlight in site.data.publications.highlights %}
+    {% assign publi = site.data.publications.full_list_openalex | where: "title", highlight.title | first %}
+    {% include publication_highlights.html %}
+  {% endfor %}
 </div>
 
-{% assign number_printed = number_printed | plus: 1 %}
+## Full list of publications
 
-{% if even_odd == 1 %}
-</div>
-{% endif %}
+[Back to highlights](#group-highlights)
 
-{% endfor %}
-
-{% assign even_odd = number_printed | modulo: 2 %}
-{% if even_odd == 1 %}
-</div>
-{% endif %}
-
-
-
-## Full List of publications
-<a href="#top"> <button  class='btn nav-button'> To Top </button></a>
-<a href="#group-highlights"> <button  class='btn nav-button'> Highlights </button></a>
 <div markdown="0">
 {% include publications_list.html %}
 </div>
-
-

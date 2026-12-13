@@ -24,35 +24,23 @@ orcid_username: 0009-0009-0754-7782
 
 # About Section
 # about_title: About Me (Use this to override about section title)
-about_profile_image: assets/images/members/nils.jpg
-about_content: | # this will include new lines to allow paragraphs
- 
+about_profile_image: assets/images/members/nils.jpeg
+about_title: Research
+about_content: |
+  [Decay mechanisms in the open quantum system theory of Bose gases](https://hdl.handle.net/10523/52867)
 
 details:
-  - title: Positions
+  - title: Education
     layout: list
     content:
       - layout: left
         title: MSc 
-        sub_title: X
         caption: October 2022
         link: www.uni-due.de/tqp
-        quote: > 
-            Duisburg-Essen
-        description:  # this will include new lines to allow paragraphs
-         - layout: left
+        quote: Duisburg-Essen
+      - layout: left
         title: BSc
-        sub_title: X
         caption: 2020
         link: www.uni-due.de/tqp
-        quote: > 
-            Duisburg-Essen
-        description:  # this will include new lines to allow paragraphs
-          
-      
-
+        quote: Duisburg-Essen
 ---
-
-
-Voila **ajouter ici**
-

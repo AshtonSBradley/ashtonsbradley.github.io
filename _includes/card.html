@@ -2,15 +2,15 @@
 
 <article class="card-article">
    <div class="article-wrapper">
-    <a href="{{ post.url }}" ><figure class="article-fig">
-        <img src="/assets/images/research/{{ post.image }}" alt="{{ post.title }}" />
+    <a href="{{ post.url | relative_url | escape }}" ><figure class="article-fig">
+        <img src="/assets/images/research/{{ post.image | escape }}" alt="{{ post.title | escape }}" />
     </figure>
   </a> 
    
       <div class="article-body">
-       <h2>{{ post.title }}</h2>
-      <p>{{ post.abstract}}</p>
-      <a href="{{ post.url }}" class="read-more">
+       <h2>{{ post.title | escape }}</h2>
+      <p>{{ post.abstract | escape }}</p>
+      <a href="{{ post.url | relative_url | escape }}" class="read-more">
         Read more
         <svg
           xmlns="http://www.w3.org/2000/svg"

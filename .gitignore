@@ -3,3 +3,6 @@ _site
 .jekyll-metadata
 .DS_Store
 todo.md
+/_local/science-iii/
+/building-walkthrough/
+/assets/images/code/science-iii-walkthrough.png

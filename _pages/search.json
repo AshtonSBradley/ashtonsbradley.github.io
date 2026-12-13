@@ -1,0 +1,37 @@
+---
+permalink: /search.json
+layout: null
+---
+[
+  {% for item in site.data.navigation %}
+    {% assign section = site.html_pages | where: "url", item.url | first %}
+    {% unless forloop.first %},{% endunless %}{"title": {{ item.label | jsonify }}, "url": {{ item.url | relative_url | jsonify }}, "text": {{ section.excerpt | default: section.title | jsonify }}}
+  {% endfor %}
+  {% assign documents = site.news | reverse | concat: site.research | concat: site.members %}
+  {% for doc in documents %}
+    {% if doc.collection == "members" %}{% assign title = doc.name %}{% else %}{% assign title = doc.title %}{% endif %}
+    ,{"title": {{ title | jsonify }}, "url": {{ doc.url | relative_url | jsonify }}, "text": {{ doc.content | append: doc.about_content | strip_html | normalize_whitespace | jsonify }}}
+  {% endfor %}
+  {% for member in site.data.team.members %}
+    {% assign profile_name = member.profile_name | default: member.name %}
+    {% assign profile = site.members | where: 'name', profile_name | first %}
+    {% unless profile or member.vacancy %}
+      ,{"title": {{ member.name | jsonify }}, "url": "{{ '/team/' | relative_url }}", "text": {{ member.info | strip_html | jsonify }}}
+    {% endunless %}
+  {% endfor %}
+  {% for repo in site.data.code %}
+    ,{"title": {{ repo.name | jsonify }}, "url": "{{ '/code/' | relative_url }}#{{ repo.name | slugify }}", "text": {{ repo.description | jsonify }}}
+  {% endfor %}
+  {% for thesis in site.data.theses.PhD_theses %}
+    ,{"title": {{ thesis.title | jsonify }}, "url": "{{ '/theses/' | relative_url }}#phd-theses", "text": {{ thesis.name | append: ' ' | append: thesis.year | jsonify }}}
+  {% endfor %}
+  {% for group in site.data.theses.internships %}
+    {% for thesis in group.theses %}
+      ,{"title": {{ thesis.title | jsonify }}, "url": "{{ '/theses/' | relative_url }}#year-{{ group.year }}", "text": {{ thesis.name | append: ' ' | append: group.year | jsonify }}}
+    {% endfor %}
+  {% endfor %}
+  {% for paper in site.data.publications.full_list_openalex %}
+    {% assign authors = paper.authors | map: 'name' | join: ', ' %}
+    ,{"title": {{ paper.title | strip_html | jsonify }}, "url": "{{ '/publications/' | relative_url }}#paper-{{ paper.doi | slugify }}", "text": {{ authors | append: ' ' | append: paper.journal | append: ' ' | append: paper.publication_year | append: ' ' | append: paper.doi | jsonify }}}
+  {% endfor %}
+]

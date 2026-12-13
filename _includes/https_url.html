@@ -1,0 +1,8 @@
+{%- assign url = include.url | strip -%}
+{%- assign prefix = url | slice: 0, 8 -%}
+{%- assign legacy_prefix = url | slice: 0, 7 -%}
+{%- if prefix == 'https://' -%}
+  {{- url | escape -}}
+{%- elsif legacy_prefix == 'http://' -%}
+  {{- url | replace_first: 'http://', 'https://' | escape -}}
+{%- endif -%}

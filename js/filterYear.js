@@ -1,46 +1,40 @@
-document.addEventListener('DOMContentLoaded', function () {
-    const publicationItems = document.querySelectorAll('.publi_div');
-    const yearButtonsContainer = document.getElementById('yearButtonsContainer');
-    
-    const uniqueYears = ['all', ...new Set(Array.from(publicationItems).map(item => item.getAttribute('data-year')))];
-    // Create buttons for each unique year
-    uniqueYears.forEach(function (year) {
-      const button = document.createElement('button');
-      button.classList.add('btn');
-      button.classList.add('year-button');
-      button.setAttribute('data-year', year);
+(() => {
+  const controls = document.getElementById('yearButtonsContainer');
+  const items = Array.from(document.querySelectorAll('.publi_div'));
+  const years = ['All', ...new Set(items.map(item => item.dataset.year))];
 
-            // Count the number of publications for the current year
-      const publicationCount = Array.from(publicationItems).filter(item => {
-      const publicationYear = item.getAttribute('data-year');
-       return year === 'all' || year === publicationYear;
-      }).length;
+  function filter(year) {
+    for (const button of controls.children) {
+      button.setAttribute('aria-pressed', String(button.dataset.year === year));
+    }
+    for (const item of items) {
+      item.hidden = year !== 'All' && item.dataset.year !== year;
+    }
+  }
 
-      button.textContent = year === 'all' ? `All (${publicationCount})` : `${year} (${publicationCount})`;
+  for (const year of years) {
+    const count = items.filter(item => year === 'All' || item.dataset.year === year).length;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'btn year-button';
+    button.dataset.year = year;
+    button.textContent = year + ' (' + count + ')';
+    button.addEventListener('click', () => filter(year));
+    controls.append(button);
+  }
+  filter('All');
 
-
-      button.addEventListener('click', function () {
-        const selectedYear = this.getAttribute('data-year');
-
-        // Toggle the 'active' class for styling purposes
-        document.querySelectorAll('.year-button').forEach(function (btn) {
-          btn.classList.remove('active');
-        });
-        this.classList.add('active');
-
-        publicationItems.forEach(function (publicationItem) {
-          const publicationYear = publicationItem.getAttribute('data-year');
-          // If the selected year is 'all' or matches the publication year, show the item; otherwise, hide it
-          if (selectedYear === 'all' || selectedYear === publicationYear) {
-            publicationItem.style.display = 'block';
-            publicationItem.classList.remove('hide');
-          } else {
-            publicationItem.style.display = 'none';
-            publicationItem.classList.add('hide');
-          }
-        });
-      });
-      yearButtonsContainer.appendChild(button);
-    });
+  // A search result can point to a paper hidden by the current year filter.
+  function revealPaper(hash) {
+    const target = document.getElementById(hash.slice(1));
+    if (target?.matches('.publi_div[hidden]')) {
+      filter('All');
+      target.scrollIntoView();
+    }
+  }
+  window.addEventListener('hashchange', () => revealPaper(location.hash));
+  document.getElementById('site-search').addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (link && link.pathname === location.pathname) revealPaper(link.hash);
   });
-
+})();

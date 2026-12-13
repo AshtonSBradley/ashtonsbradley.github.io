@@ -5,10 +5,10 @@ layout: default
 <article
   class="research container-fluid"
   itemscope
-  itemtype="http://schema.org/BlogPosting"
+  itemtype="https://schema.org/BlogPosting"
 >
   <header class="post-header">
-    <h1 class="post-title" itemprop="name headline">{{ page.title }}</h1>
+    <h1 class="post-title" itemprop="name headline">{{ page.title | escape }}</h1>
   </header>
 
   <div class="post-wrapper">
@@ -21,9 +21,7 @@ layout: default
             {% for associatedPubli in page.publications %}
             {% assign publi = site.data.publications.full_list_openalex | where_exp:"item",
             "item.doi == associatedPubli" | first %}
-            <div class="publi_div" data-year="{{publi.publication_year}}">
-              {% include publication_single.html %}
-            </div>
+            {% if publi %}{% include publication_single.html %}{% endif %}
             {% endfor %}
           </ul>
         </div>
@@ -34,7 +32,7 @@ layout: default
 
 
       <div class="post-image">
-        <img src="/assets/images/research/{{ page.image }}" />
+        <img src="/assets/images/research/{{ page.image | escape }}" alt="{{ page.title | escape }}" />
         <div>
           <h2>The team</h2>
           <ul class="no-bullet">
@@ -47,16 +45,16 @@ layout: default
                 <div class="img-avatar">
                 
                 {% if member.photo %}
-                  <img src="/assets/images/members/{{ member.photo }}"  />
+                  <img src="/assets/images/members/{{ member.photo | escape }}" alt="" />
                   {%else%}
                   {% assign placeholder_images = site.static_files | where_exp:"file", "file.path contains 'members/placeholders'" %}
                   {% assign random_index = placeholder_images | sample%}
-                  <img src="{{ site.url }}{{ site.baseurl }}{{ random_index.path }}"  />
+                  <img src="{{ random_index.path | relative_url | escape }}" alt="" />
                 {%endif%}
               </div>
 
                 <div class="text-avatar">
-                  {{ member.name }} <br />
+                  {{ member.name | escape }} <br />
                   {{ member.info }}
                 </div>
               </div>

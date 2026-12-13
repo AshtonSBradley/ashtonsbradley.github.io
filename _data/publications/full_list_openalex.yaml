@@ -125,7 +125,7 @@
     orcid: https://orcid.org/0000-0002-3027-3195
   link:
     url: https://doi.org/10.1103/physreva.111.023308
-    display: Physical review. A/Physical review, A 111 2 (2025).
+    display: Physical Review A 111 2 (2025).
   doi: https://doi.org/10.1103/physreva.111.023308
   is_oa: false
   oa_url: null
@@ -146,7 +146,7 @@
     orcid: https://orcid.org/0000-0002-3027-3195
   link:
     url: https://doi.org/10.1103/physreva.110.053302
-    display: Physical review. A/Physical review, A 110 5 (2024).
+    display: Physical Review A 110 5 (2024).
   doi: https://doi.org/10.1103/physreva.110.053302
   is_oa: true
   oa_url: http://arxiv.org/pdf/2408.06532
@@ -196,7 +196,7 @@
     orcid: https://orcid.org/0000-0002-2811-9797
   link:
     url: https://doi.org/10.1103/physreva.107.033314
-    display: Physical review. A/Physical review, A 107 3 (2023).
+    display: Physical Review A 107 3 (2023).
   doi: https://doi.org/10.1103/physreva.107.033314
   is_oa: true
   oa_url: https://arxiv.org/pdf/2205.14654
@@ -221,12 +221,12 @@
     orcid: https://orcid.org/0000-0002-0442-7867
   link:
     url: https://doi.org/10.1103/physreva.106.053316
-    display: Physical review. A/Physical review, A 106 5 (2022).
+    display: Physical Review A 106 5 (2022).
   doi: https://doi.org/10.1103/physreva.106.053316
   is_oa: true
   oa_url: http://arxiv.org/pdf/2112.09280
   publication_year: 2022
-  journal: Physical review. A/Physical review, A
+  journal: Physical Review A
   journal_abbreviation: ''
   biblio:
     volume: '106'
@@ -246,12 +246,12 @@
     orcid: https://orcid.org/0000-0002-7009-5813
   link:
     url: https://doi.org/10.1103/physreva.106.043322
-    display: Physical review. A/Physical review, A 106 4 (2022).
+    display: Physical Review A 106 4 (2022).
   doi: https://doi.org/10.1103/physreva.106.043322
   is_oa: true
   oa_url: http://arxiv.org/pdf/2112.04012
   publication_year: 2022
-  journal: Physical review. A/Physical review, A
+  journal: Physical Review A
   journal_abbreviation: ''
   biblio:
     volume: '106'
@@ -607,12 +607,12 @@
     orcid: https://orcid.org/0000-0002-3027-3195
   link:
     url: https://doi.org/10.1103/physreva.95.063607
-    display: Physical review. A/Physical review, A 95 6 (2017).
+    display: Physical Review A 95 6 (2017).
   doi: https://doi.org/10.1103/physreva.95.063607
   is_oa: true
   oa_url: https://arxiv.org/pdf/1703.06607
   publication_year: 2017
-  journal: Physical review. A/Physical review, A
+  journal: Physical Review A
   journal_abbreviation: ''
   biblio:
     volume: '95'
@@ -635,12 +635,12 @@
     orcid: https://orcid.org/0000-0002-3027-3195
   link:
     url: https://doi.org/10.1103/physreva.94.023602
-    display: Physical review. A/Physical review, A 94 2 (2016).
+    display: Physical Review A 94 2 (2016).
   doi: https://doi.org/10.1103/physreva.94.023602
   is_oa: true
   oa_url: http://arxiv.org/pdf/1512.05517
   publication_year: 2016
-  journal: Physical review. A/Physical review, A
+  journal: Physical Review A
   journal_abbreviation: ''
   biblio:
     volume: '94'
@@ -663,12 +663,12 @@
     orcid: https://orcid.org/0000-0002-3027-3195
   link:
     url: https://doi.org/10.1103/physreva.93.063603
-    display: Physical review. A/Physical review, A 93 6 (2016).
+    display: Physical Review A 93 6 (2016).
   doi: https://doi.org/10.1103/physreva.93.063603
   is_oa: true
   oa_url: http://arxiv.org/pdf/1602.03243
   publication_year: 2016
-  journal: Physical review. A/Physical review, A
+  journal: Physical Review A
   journal_abbreviation: ''
   biblio:
     volume: '93'
@@ -685,12 +685,12 @@
     orcid: https://orcid.org/0000-0002-3027-3195
   link:
     url: https://doi.org/10.1103/physreva.93.063604
-    display: Physical review. A/Physical review, A 93 6 (2016).
+    display: Physical Review A 93 6 (2016).
   doi: https://doi.org/10.1103/physreva.93.063604
   is_oa: true
   oa_url: https://arxiv.org/pdf/1604.01487
   publication_year: 2016
-  journal: Physical review. A/Physical review, A
+  journal: Physical Review A
   journal_abbreviation: ''
   biblio:
     volume: '93'
@@ -1829,10 +1829,7 @@
     first_page: null
     last_page: null
 
-- title: "Asymmetric polychromatic tripartite entanglement from interlinked<mml:math\
-    \ xmlns:mml=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mml:mrow><mml:msup><mml:mi>\u03C7\
-    </mml:mi><mml:mrow><mml:mrow><mml:mo>(</mml:mo><mml:mn>2</mml:mn><mml:mo>)</mml:mo></mml:mrow></mml:mrow></mml:msup></mml:mrow></mml:math>parametric\
-    \ interactions"
+- title: Asymmetric polychromatic tripartite entanglement from interlinked χ⁽²⁾ parametric interactions
   authors:
   - name: M. K. Olsen
     orcid: null
@@ -2065,7 +2062,7 @@
     first_page: '4299'
     last_page: '4323'
 
-- title: Analysis of<i>g</i><sub>2</sub>for the cold collision frequency shift in
+- title: Analysis of g₂ for the cold collision frequency shift in
     the hydrogen condensate experiments
   authors:
   - name: C. W. Gardiner

@@ -1,4 +1,5 @@
 ---
+published: false
 
 # Personal info
 name: Template

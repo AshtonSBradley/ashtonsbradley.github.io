@@ -1,13 +1,12 @@
 ---
-title: "QFG @Otago - Team"
+title: "Team | Quantum Fluids Group"
 excerpt: "Team members"
 layout: gridlay
 sitemap: false
 permalink: /team/
 ---
 
-
-
+# Team
 
 {% assign sections = site.data.admin.team_section | sort: "order" %}
 
@@ -23,11 +22,5 @@ permalink: /team/
 {% include team_alumni.html%}
 
 
-## Former visitors, BSc/ MSc students
+## Former visitors and students
 {% include team_visitors.html%}
-
-
-<!-- ## Administrative Support
-<a href="mailto:">David Noel</a> and <a href="mailto:">Laetitia Morel</a> are helping us (and other groups) with administration. -->
-
-

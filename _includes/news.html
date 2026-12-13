@@ -1,6 +1,6 @@
 
 <div class="well news-sidebar">
-    <h4 class="smallcaps">News</h4>
+    <h2 class="smallcaps">News</h2>
 
     {% assign sorted_articles = site.news | sort: 'date' | reverse %}
     <ul class="no-bullet news-sidebar-list">
@@ -8,20 +8,20 @@
 
         <li class="news-sidebar-item">
             {% if article.image %}
-            <a href="{{ article.url | relative_url }}" class="news-sidebar-image-link">
+            <a href="{{ article.url | relative_url | escape }}" class="news-sidebar-image-link">
                 <img
                     class="news-sidebar-image"
-                    src="{{ '/assets/images/news/' | append: article.image | relative_url }}{% if article.image_version %}?v={{ article.image_version | url_encode }}{% endif %}"
+                    src="{{ '/assets/images/news/' | append: article.image | relative_url | escape }}{% if article.image_version %}?v={{ article.image_version | url_encode }}{% endif %}"
                     alt="{{ article.image_alt | default: article.title | escape }}"
-                    loading="lazy"
+                    {% unless forloop.first %}loading="lazy"{% endunless %}
                     decoding="async"
                 />
             </a>
             {% endif %}
-            <time class="news-sidebar-date" datetime="{{ article.date | date_to_xmlschema }}">{{ article.date | date: "%B %d, %Y" }}</time>
+            <time class="news-sidebar-date" datetime="{{ article.date | date_to_xmlschema }}">{{ article.date | date: "%-d %B %Y" }}</time>
             <div class="news-sidebar-content">
-                <div class="news-sidebar-title">{{ article.title }}</div>
-                <a class="btn-home news-sidebar-more" href="{{ article.url | relative_url }}">
+                <div class="news-sidebar-title">{{ article.title | escape }}</div>
+                <a class="btn-home news-sidebar-more" href="{{ article.url | relative_url | escape }}">
                     <span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>
                     Read more
                 </a>
@@ -30,8 +30,8 @@
     {% endfor %}
     </ul>
     
-        <h4 class="news-sidebar-all">
-            <a href="{{ '/allnews/' | relative_url }}">See all news...</a>
-        </h4>
+        <p class="news-sidebar-all">
+            <a href="{{ '/allnews/' | relative_url }}">All news</a>
+        </p>
 </div>
 <script src="{{ '/js/news.js' | relative_url }}" defer></script>

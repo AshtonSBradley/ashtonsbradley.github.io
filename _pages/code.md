@@ -1,5 +1,6 @@
 ---
-title: "Code"
+title: "Code | Quantum Fluids Group"
+excerpt: Open-source Julia packages for computational physics and quantum fluids.
 layout: textlay
 sitemap: true
 permalink: /code/
@@ -13,12 +14,9 @@ permalink: /code/
 </a>
 </div>
 
-Julia is well suited to computational Physics, and our group has been using Julia for research since 2016 (Julia v0.4). The language has been mature and stable since 2018 when v1.0 was released, and has a capable and diverse package ecosystem.
+We have used Julia for computational physics since 2016. Our open-source packages help researchers sample quantum states, identify vortices and analyse energy spectra in quantum fluids.
 
-Our aim is to support the research community by developing high quality Julia packages.
-
-Julia repositories from the group, currently drawn from the pinned repositories on
-[Ashton Bradley's GitHub profile](https://github.com/AshtonSBradley).
+Explore the packages below or [browse Ashton Bradley’s GitHub repositories](https://github.com/AshtonSBradley).
 
 <style>
   #textid h1:first-child {
@@ -119,15 +117,15 @@ Julia repositories from the group, currently drawn from the pinned repositories 
 
 <section class="code-repos" markdown="0">
 {% for repo in site.data.code %}
-<article class="code-repo">
+<article class="code-repo" id="{{ repo.name | slugify }}">
 {% if repo.image %}
-<a href="{{ repo.url }}" class="code-repo-image-link">
-<img class="code-repo-image" src="../assets/images/code/{{ repo.image }}" alt="{{ repo.image_alt | default: repo.name }}">
+<a href="{% include https_url.html url=repo.url %}" class="code-repo-image-link">
+<img class="code-repo-image" src="../assets/images/code/{{ repo.image | escape }}" alt="{{ repo.image_alt | default: repo.name | escape }}">
 </a>
 {% endif %}
 <div class="code-repo-body">
-<h2><a href="{{ repo.url }}">{{ repo.name }}</a></h2>
-<p>{{ repo.description }}</p>
+<h2><a href="{% include https_url.html url=repo.url %}">{{ repo.name | escape }}</a></h2>
+<p>{{ repo.description | escape }}</p>
 <div class="code-repo-meta">
 <span>{{ repo.language }}</span>
 <span>{{ repo.stars }} star{% unless repo.stars == 1 %}s{% endunless %}</span>

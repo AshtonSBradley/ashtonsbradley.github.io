@@ -1,54 +1,34 @@
-
-{% assign number_printed = 0 %}
-{% assign section = include.s %}
-{% assign filtered_members = site.data.team.members | where: "status", section.status %}
-{% assign member_count = filtered_members | size %}
-
-
-{% for member in site.data.team.members %}
-{% if member.status == section.status %}
-{% assign even_odd = number_printed | modulo: 2 %}
-
-{% if even_odd == 0 %}<div class="row">{% endif %}
-
-<div class="col-sm-6 clearfix">
-
-{% if member.photo %}
-<img src="/assets/images/members/{{ member.photo }}" class="img-responsive" width="25%" style="float: left" />
-{%else%}
-{% assign placeholder_images = site.static_files | where_exp:"file", "file.path contains 'members/placeholders'" %}
-{% assign random_index = placeholder_images | sample%}
-<img src="{{ site.url }}{{ site.baseurl }}{{ random_index.path }}" class="img-responsive" width="25%" style="float: left" />
-  {%endif%}
- 
-
- {% for staff in site.members %} 
-  {% if staff.name == member.name %} 
-  <h4><a href="{{ staff.url}}" class="a-name">{{ member.name }}  <span class="glyphicon glyphicon glyphicon-info-sign" style="font-size:16px" aria-hidden="true"></span>
-  </a> </h4> 
-  {% assign havePage = true %}
-  {% endif %}
-   {% endfor %}
-   {% if havePage == false %}
-   <h4>{{ member.name }} </h4>
-   {%endif%}
-   {% assign havePage = false %}
-  {{ member.info }} <br>
-  <a href="mailto:{{ member.email }}"> {{member.email }} </a>
-  <br> 
-  <i>{{member.tagline}} </i>
-  <ul style="overflow: hidden">
-    {% for i in (1..6) %}
-    {% assign edu ="education" | append: #i %}
-    {% if member[edu] %}
-    <li> {{ member[edu] | markdownify | remove: '<p>' | remove: '</p>'  }} </li>
-    {% endif %}
-    {% endfor %}
-  </ul>
-  </div>
-
-{% assign number_printed = number_printed | plus: 1 %}
-{% if even_odd == 1 or number_printed == member_count %} </div> {% endif %}
-{% endif %}
-{% endfor %}
-
+{% assign members = site.data.team.members | where: "status", include.s.status %}
+<div class="row team-members" markdown="0">
+  {% for member in members %}
+    <div class="col-sm-6 clearfix">
+      {% if member.photo %}
+        {% assign photo = '/assets/images/members/' | append: member.photo %}
+      {% else %}
+        {% assign placeholder = site.static_files | where_exp:"file", "file.path contains 'members/placeholders'" | sample %}
+        {% assign photo = placeholder.path %}
+      {% endif %}
+      <img src="{{ photo | relative_url | escape }}" class="img-responsive" width="25%" alt="" loading="lazy">
+      {% assign profile_name = member.profile_name | default: member.name %}
+      {% assign staff = site.members | where: 'name', profile_name | first %}
+      <h3>
+        {% if staff %}
+          <a href="{{ staff.url | relative_url | escape }}" class="a-name">{{ member.name | escape }} <span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span></a>
+        {% else %}
+          {{ member.name | escape }}
+        {% endif %}
+      </h3>
+      {{ member.info }}
+      {% if member.email %}<br><a href="mailto:{{ member.email | escape }}">{{ member.email | escape }}</a>{% endif %}
+      {% if member.tagline %}<br><i>{{ member.tagline | escape }}</i>{% endif %}
+      {% capture education %}
+          {% for i in (1..6) %}
+            {% assign edu = "education" | append: i %}
+            {% if member[edu] %}<li>{{ member[edu] | markdownify | remove: '<p>' | remove: '</p>' }}</li>{% endif %}
+          {% endfor %}
+      {% endcapture %}
+      {% assign education = education | strip %}
+      {% if education != empty %}<ul>{{ education }}</ul>{% endif %}
+    </div>
+  {% endfor %}
+</div>

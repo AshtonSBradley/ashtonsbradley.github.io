@@ -6,7 +6,7 @@
 # Site settings
 title: Quantum Fluids Group
 email: ashton.bradley@otago.ac.nz
-description: Website of the Quantum Fluids Group.
+description: The Quantum Fluids Group at the University of Otago studies ultracold atoms, quantum fluids of light and open quantum systems.
 baseurl: 
 url: https://www.ashtonbradley.nz
 permalink: /:categories/:slug/
@@ -33,25 +33,28 @@ include:
   - _pages
 
 exclude:
+  - admin
+  - static_cms
+  - python
+  - README.md
+  - vercel.json
+  - favicon_back.ico
+  - assets/images/members/source
   - assets/images/news/source
-
-plugins:
-  - jekyll-assets
+  - assets/images/research/source
+  - _local
+  - building-walkthrough
+  - assets/images/code/science-iii-walkthrough.png
+  - js/bootstrap.js
+  - js/bootstrap.min.js
+  - js/highlight.js
+  - js/npm.js
+  - js/openalex.js
+  - js/smooth_scroll.js
 
 sass:
   sass_dir: _sass
-
-assets:
-  compress:
-    extensions:
-      - .jpg
-      - .png
-      - .svg
-      - .webp
-  autowebp: true # Automatically generate WebP versions of images
-  sources:
-    - assets/images
-  output: assets/c_images # The output folder for compressed/optimized images
+  sourcemap: never
 
 # Conversion
 markdown: kramdown
@@ -59,6 +62,7 @@ highlighter: rouge
 lsi: false
 excerpt_separator: "\n\n"
 incremental: false
+safe: true
 
 # Markdown Processing
 kramdown:

@@ -1,2 +1,3 @@
-{% assign protocol = include.href | strip | slice: 0, 4 %}
-<a href="{% if protocol != 'http' %}//{% endif %}{{ include.href }}" target="_blank" class="{{ include.class }}">
+{% assign url = include.href | strip | replace_first: 'http://', 'https://' %}
+{% assign scheme = url | slice: 0, 8 %}
+<a href="{% if scheme != 'https://' %}https://{% endif %}{{ url | escape }}" target="_blank" rel="noopener noreferrer" class="{{ include.class | escape }}">

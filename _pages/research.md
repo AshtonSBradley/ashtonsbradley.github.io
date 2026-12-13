@@ -1,7 +1,7 @@
 ---
-title: "QFG @Otago - Research"
+title: "Research | Quantum Fluids Group"
 layout: research_page
-excerpt: "Research"
+excerpt: "Research in quantum fluid dynamics, open quantum systems and quantum optics."
 sitemap: false
 permalink: /research/
 ---

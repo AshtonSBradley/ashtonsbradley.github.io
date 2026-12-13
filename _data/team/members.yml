@@ -11,15 +11,17 @@
   # education6: see my full <a href="https://cv.ashtonbradley.nz/" target="_blank">CV</a>
 
 - name: Nils Krause
+  profile_name: Nils A. Krause
   photo: nils.jpeg
   info: PhD Student, started June 2023
   status: phd
   email: nils.krause@otago.ac.nz
   education1: MSc at Duisburg-Essen
 
-- name: "This could be you !"
+- name: "Interested in a PhD?"
+  vacancy: true
   photo: bottle.webp
-  info: See <a href="/openings">openings</a> for more info
+  info: <a href="/openings/">Find out how to apply</a>
   status: phd
   email: 
   education1:

@@ -1,18 +1,5 @@
-<div class="flex-container">
-    {% for image in site.static_files %} 
-        {% if image.path contains '/images/logos' %} 
-        <img src="{{ site.url }}{{ site.baseurl }}{{ image.path }}" style="height: 80px" /> 
-        {% endif %}
-   {% endfor %}
-  </div>
-  
-  
-<style> 
-    .flex-container{  
-      padding-top: 20px;
-      display: flex;
-      flex-wrap: wrap ;
-      justify-content: space-around;
-    }
-</style>
-    
+<div class="group-logos">
+  <img src="{{ '/assets/images/logos/auoo.png' | relative_url }}" alt="University of Otago" loading="lazy">
+  <img src="{{ '/assets/images/logos/dwc.png' | relative_url }}" alt="Dodd-Walls Centre" loading="lazy">
+  <img src="{{ '/assets/images/logos/julia-logo.svg' | relative_url }}" alt="Julia" loading="lazy">
+</div>

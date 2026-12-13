@@ -1,12 +1,11 @@
 ---
 layout: default
 ---
-
+<div class="col-sm-12">
   {{ content }}
-
   <section class="articles">
     {% for post in site.research %}
-        {% include card.html %}
+      {% include card.html %}
     {% endfor %}
   </section>
-
+</div>

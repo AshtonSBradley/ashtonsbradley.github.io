@@ -1,26 +1,21 @@
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if page.title %}{{ page.title | escape }}{% else %}{{ site.title | escape }}{% endif %}</title>
-  <meta name="description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description }}{% endif %}">
-  
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@algolia/algoliasearch-netlify-frontend@1/dist/algoliasearchNetlify.css"  />
-	  
-
-
-  <link rel="stylesheet" href="{{ "/css/main.css" | prepend: site.baseurl | prepend: site.url}}">
-  
-  <link rel="stylesheet" href="{{ "/css/academicons.min.css" | prepend: site.baseurl | prepend: site.url }}">
-
-  
-  <link rel="canonical" href="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}">
-  <link rel="shortcut icon" type="image/webp" href="/favicon.ico">
-
-  <script src="https://code.jquery.com/jquery-2.2.4.min.js"></script>
-  <script src="{{ site.url }}{{ site.baseurl }}/js/bootstrap.min.js"></script>
-
-  {%  include gtag.html %}
-
+  <title>{% if page.layout == "cv" %}{{ page.name | escape }} | {{ site.title | escape }}{% else %}{{ page.title | default: site.title | escape }}{% endif %}</title>
+  <meta name="description" content="{{ page.excerpt | strip_html | normalize_whitespace | default: site.description | truncate: 160 | escape_once }}">
+  <link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url | escape }}">
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/css/main.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/css/academicons.min.css' | relative_url }}">
+  {% if page.layout == 'cv' %}
+  <link rel="stylesheet" href="{{ '/css/main_cv.css' | relative_url }}">
+  {% endif %}
+  <script defer src="{{ '/js/navigation.js' | relative_url }}"></script>
+  <script defer src="{{ '/js/darkmode.js' | relative_url }}"></script>
+  {% if content contains '\(' or content contains '\[' %}
+    {% include mathjax.html %}
+  {% endif %}
+  {% if jekyll.environment == 'production' %}
+    {% include gtag.html %}
+  {% endif %}
 </head>
-

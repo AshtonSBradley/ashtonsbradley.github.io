@@ -6,9 +6,7 @@
         {% assign data = site.data.publications.members[include.content.yaml_file] %}
 
         {% for publi in data %}
-        <div class="publi_div" data-year="{{publi.publication_year}}">
           {% include publication_single.html %}
-        </div>
         {% endfor %}
       </ol>
     </div>
@@ -17,5 +15,5 @@
   </div>
 </div>
 {% if include.content.filter%}
-<script src="{{ site.url }}{{ site.baseurl }}/js/filterYear.js"></script>
+<script defer src="{{ '/js/filterYear.js' | relative_url }}"></script>
 {%endif%}
