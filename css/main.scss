@@ -85,7 +85,8 @@ p.byline {
   min-width: 0;
 }
 
-.news-sidebar-image {
+.news-sidebar-image,
+.news-sidebar-image-link .news-animation {
   display: block;
   width: 100%;
   height: auto;
@@ -93,7 +94,8 @@ p.byline {
   margin: 0;
 }
 
-.news-sidebar-item--landscape .news-sidebar-image {
+.news-sidebar-item--landscape .news-sidebar-image,
+.news-sidebar-image-link .news-animation {
   margin-bottom: 12px;
 }
 
@@ -310,6 +312,10 @@ p.byline {
 .post-image img {
   width: 100%;
   object-fit: scale-down;
+}
+
+.news-animation {
+  pointer-events: none;
 }
 
 .post-hero-image {

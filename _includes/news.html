@@ -6,16 +6,21 @@
     <ul class="no-bullet news-sidebar-list">
     {% for article in sorted_articles limit: 4 %}
 
-        <li class="news-sidebar-item">
+        <li class="news-sidebar-item{% if article.sidebar_video %} news-sidebar-item--landscape{% endif %}">
             {% if article.image %}
             <a href="{{ article.url | relative_url | escape }}" class="news-sidebar-image-link">
+                {% capture thumbnail %}{{ '/assets/images/news/' | append: article.image | relative_url | escape }}{% if article.image_version %}?v={{ article.image_version | url_encode }}{% endif %}{% endcapture %}
+                {% if article.sidebar_video %}
+                {% include news-animation.html video=article.sidebar_video poster=thumbnail alt=article.image_alt width=640 height=360 %}
+                {% else %}
                 <img
                     class="news-sidebar-image"
-                    src="{{ '/assets/images/news/' | append: article.image | relative_url | escape }}{% if article.image_version %}?v={{ article.image_version | url_encode }}{% endif %}"
+                    src="{{ thumbnail }}"
                     alt="{{ article.image_alt | default: article.title | escape }}"
                     {% unless forloop.first %}loading="lazy"{% endunless %}
                     decoding="async"
                 />
+                {% endif %}
             </a>
             {% endif %}
             <time class="news-sidebar-date" datetime="{{ article.date | date_to_xmlschema }}">{{ article.date | date: "%-d %B %Y" }}</time>

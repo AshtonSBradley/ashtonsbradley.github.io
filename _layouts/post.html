@@ -22,16 +22,7 @@ layout: default
     <figure class="post-hero-image">
       {% capture hero_image %}{{ '/assets/images/news/' | append: page.image | relative_url | escape }}{% if page.image_version %}?v={{ page.image_version | url_encode }}{% endif %}{% endcapture %}
       {% if page.hero_video %}
-      <video
-        src="{{ '/assets/videos/news/' | append: page.hero_video | relative_url | escape }}"
-        poster="{{ hero_image }}"
-        aria-label="{{ page.image_alt | escape }}"
-        width="1280"
-        height="720"
-        autoplay muted loop playsinline controls
-      >
-        <img src="{{ hero_image }}" alt="{{ page.image_alt | escape }}" />
-      </video>
+      {% include news-animation.html video=page.hero_video poster=hero_image alt=page.image_alt width=1280 height=720 %}
       {% else %}
       <img
         src="{{ hero_image }}"

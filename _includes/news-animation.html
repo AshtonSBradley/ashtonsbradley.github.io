@@ -1,0 +1,16 @@
+<video
+  class="news-animation"
+  poster="{{ include.poster }}"
+  aria-label="{{ include.alt | escape }}"
+  width="{{ include.width }}"
+  height="{{ include.height }}"
+  autoplay muted loop playsinline
+  disablepictureinpicture disableremoteplayback
+>
+  <source
+    src="{{ '/assets/videos/news/' | append: include.video | relative_url | escape }}"
+    type="video/mp4"
+    media="(prefers-reduced-motion: no-preference)"
+  />
+  <img src="{{ include.poster }}" alt="{{ include.alt | escape }}" />
+</video>

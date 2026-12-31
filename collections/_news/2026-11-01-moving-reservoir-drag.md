@@ -7,6 +7,7 @@ date: 2026-11-01
 published: true
 image: moving-reservoir-drag.webp
 hero_video: moving-reservoir-drag.mp4
+sidebar_video: moving-reservoir-drag-small.mp4
 image_placement: hero
 image_alt: Small pink reservoir particles stream to the left. Larger blue condensate particles bounce in both directions and drift slowly to the left.
 image_caption: "A condensate (blue) within a moving reservoir (pink). Scattering transfers momentum between the two fluids, changing the condensate flow. Schematic illustration."
