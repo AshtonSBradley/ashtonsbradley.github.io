@@ -317,7 +317,8 @@ p.byline {
   margin: 0 auto 32px;
 }
 
-.post-hero-image img {
+.post-hero-image img,
+.post-hero-image video {
   display: block;
   width: auto;
   max-width: 100%;
