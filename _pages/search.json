@@ -11,6 +11,13 @@ layout: null
   {% for doc in documents %}
     {% if doc.collection == "members" %}{% assign title = doc.name %}{% else %}{% assign title = doc.title %}{% endif %}
     ,{"title": {{ title | jsonify }}, "url": {{ doc.url | relative_url | jsonify }}, "text": {{ doc.content | append: doc.about_content | strip_html | normalize_whitespace | jsonify }}}
+    {% for section in doc.details %}
+      {% if section.layout == "timeline" %}
+        {% assign anchor = section.title | slugify %}
+        {% capture timeline %}{% include cv/section-timeline.html content=section.content %}{% endcapture %}
+        ,{"title": {{ title | append: " — " | append: section.title | jsonify }}, "url": {{ doc.url | relative_url | append: "#" | append: anchor | jsonify }}, "text": {{ timeline | strip_html | normalize_whitespace | jsonify }}}
+      {% endif %}
+    {% endfor %}
   {% endfor %}
   {% for member in site.data.team.members %}
     {% assign profile_name = member.profile_name | default: member.name %}

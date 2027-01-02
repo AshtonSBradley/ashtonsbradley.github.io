@@ -1,0 +1,18 @@
+{% for group in include.content %}
+  {% assign group_id = group.id | default: group.title | slugify %}
+  <section class="cv-group" aria-labelledby="{{ group_id }}">
+    <h4 id="{{ group_id }}">{{ group.title | escape }}</h4>
+    <ol class="cv-timeline" role="list">
+      {% for item in group.entries %}
+        <li>
+          <span class="cv-date">{{ item.dates | escape }}</span>
+          <div>
+            <strong>{{ item.title | escape }}</strong>
+            {%- if item.institution %}, {{ item.institution | escape }}{% endif -%}
+            {%- if item.supervised_by %}, <span class="cv-supervisor">supervised by {{ item.supervised_by | escape }}</span>{% endif %}
+          </div>
+        </li>
+      {% endfor %}
+    </ol>
+  </section>
+{% endfor %}

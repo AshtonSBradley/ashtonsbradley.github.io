@@ -25,90 +25,88 @@ googlescholar_username: fIjUjckAAAAJ&hl
 # About Section
 about_title: Short Bio
 about_profile_image: assets/images/members/Ashton.png
-about_content: | # this will include new lines to allow paragraphs
-  I completed an MSc at the University of Auckland in 2001, supervised by Joe Hope and Matthew Collett. I then joined Crispin Gardiner's group at Victoria University of Wellington, where I completed my PhD in 2005.
+about_content: |
+  My research focuses on the non-equilibrium dynamics of ultracold Bose gases and quantum fluids of light.
 
-  In 2005 I took up a post-doctoral fellowship at the University of Queensland in the Center of Excellence for Quantum-Atom Optics in the group of Matthew Davis. In 2008 I was awarded a New Zealand Foundation for Research, Science, and Technology Fellowship and moved to Otago University. In 2010 I was awarded a Rutherford Discovery Fellowship and Marsden Fast Start Grant. In 2016 I transitioned to a permanent faculty position at the University of Otago.
+  I use phase-space methods from quantum optics to describe Bose–Einstein condensates as [open quantum systems](/research/02-open-quantum-systems/). Starting from the stochastic projected Gross–Pitaevskii equation, we showed how collisions with thermal atoms give rise to [mutual friction and vortex diffusion](https://doi.org/10.1103/PhysRevResearch.5.013184) in two dimensions.
 
-  #### Fellowships and Awards
-  - 2026 Quantum Information Centre Sorbonne Université Visiting Professor Fellowship
-  - 2011-2015 Rutherford Discovery Fellowship
-  - 2008-2010 NZ Foundation for Research, Science, and Technology Research Fellowship
-  - 2005-2007 University of Queensland Postdoctoral Fellowship
-  - 2003-2005 NZ Tertiary Education Commission Top Achiever Doctoral Scholarship
-  - 1998 University of Auckland Senior Prize in Mathematics, Senior Prize in Physics
+  My work on [quantum turbulence](/research/01-quantum-fluid-dynamics/#quantum-turbulence) concerns the inverse energy cascade and the formation of [Onsager vortex clusters](/news/2019-02-02-giant-clusters/) in two-dimensional superfluids. To study energy transfer across length scales, I develop [spectral methods](https://doi.org/10.1103/PhysRevA.106.043322) that separate the contributions of quantised vortices and sound waves to the kinetic energy.
+
+  With Quentin Glorieux’s group in Paris, I study [Jones–Roberts solitons](/news/2025-04-18-soliton-qfl/) in a quantum fluid of light. We observed a vortex–antivortex pair transform into a rarefaction pulse and back again.
 
 details:
-  - title: Positions
-    layout: list
+  - title: CV
+    layout: timeline
     content:
-      - layout: left
-        title: University of Otago
-        sub_title: Head of Department
-        caption: 2025
-        link: physics.otago.ac.nz
-        quote: > 
-            Department of Physics at the University of Otago
-        description:  # this will include new lines to allow paragraphs
-          I started in the role as Head of Department of Physics in 2025. 
-      - layout: left
-        title: University of Otago
-        sub_title: Senior Lecturer
-        caption: 2016
-        link: physics.otago.ac.nz
-        quote: > 
-            Department of Physics at the University of Otago
-        description:  # this will include new lines to allow paragraphs
-          In 2016 I transitioned to a tenure track faculty position at the University of Otago. 
-      - layout: left
-        title: University of Otago
-        sub_title: Rutherford Discovery Fellow
-        caption: 2011 - 2015
-        link: physics.otago.ac.nz
-        quote: > 
-            Department of Physics at the University of Otago
-        description:  # this will include new lines to allow paragraphs
-          I started a five year Rutherford Discovery Fellowship in 2011, also gained a Marsden Fast Start Grant. 
-      - layout: left
-        title: University of Otago
-        sub_title: Postdoctoral Fellow
-        caption: 2008 - 2010
-        link: physics.otago.ac.nz
-        quote: > 
-            Department of Physics at the University of Otago
-        description:  # this will include new lines to allow paragraphs
-          I started a New Zealand Foundation for Research, Science, and Technology Postdoctoral fellowship at Otago in 2008. 
-      - layout : left 
-        title: University of Queensland
-        sub_title: Postdoc
-        caption: 2005 - 2007
-        link: smp.uq.edu.au/physics
-        quote: > 
-            Matthew Davis' group at the University of Queensland.
-        description:  # this will include new lines to allow paragraphs
-          On completion of my PhD studies I took up a postoctoral position at the University of Queensland in the ARC Center of Excellence for Quantum-Atom Optics, joining the group of Matt Davis. 
-          
-          In addition to working with Matt Davis on the Kibble-Zurek mechanism of vortex formation in BEC, I also had fruitful collaborations with Murray Olsen and Margaret Reid on quantum entanglement. 
+      - title: Employment history
+        id: positions
+        entries:
+          - dates: Since 2025
+            title: Head of the Department of Physics
+            institution: University of Otago
+          - dates: Since 2021
+            title: Associate Professor of Physics
+            institution: University of Otago
+          - dates: 2016–2020
+            title: Senior Lecturer in Physics
+            institution: University of Otago
+          - dates: 2011–2016
+            title: Rutherford Discovery Fellow
+            institution: University of Otago
+          - dates: 2008–2011
+            title: Research Fellow
+            institution: University of Otago
+          - dates: 2007–2008
+            title: Research Fellow
+            institution: University of Queensland
+          - dates: 2005–2006
+            title: Postdoctoral Fellow
+            institution: University of Queensland
+            supervised_by: Matthew Davis
+          - dates: 2002
+            title: Research Associate
+            institution: University of Auckland
 
-          During this time I also started a new collaboration with Olivier Pfister's quantum optics group at the University of Virginia on tripartite entanglement. I also started a collaboration with Brian Anderson at the Wyant College of Optical Sciences in Tucson Arizona on quantum vortex dynamics. 
-      - layout : left 
-        title: Victoria University of Wellington
-        sub_title: PhD thesis
-        caption: 2001 - 2005
-        link: 
-        quote: > 
-            Crispin Gardiner's Group at the Victoria University of Wellington
-        description:  # this will include new lines to allow paragraphs
-          In 2001 I moved to Wellington to start my PhD research with Crispin Gardiner on several topics in the field of ultracold gases, including anomalous segregation, and rotating Bose-Einstein condensation. During this time I developed the first working simulations of the Stochastic Projected Gross-Piteavskii equation, and started collaborations with Murray Olsen and Blair Blakie.
-      - layout : left 
-        title: University of Auckland
-        sub_title: MSc thesis
-        caption: 2000 
-        link: 
-        quote: > 
-            Joe Hope and Matthew Collett at the University of Auckland
-        description:  # this will include new lines to allow paragraphs
-          My interest in laser physics led me to a research project on non-Markovian atom lasers - the kind of laser that typically happens when massive composite bosons are playing the role of photons.
+      - title: Education
+        entries:
+          - dates: 2006
+            title: PhD in Theoretical Physics
+            institution: Victoria University of Wellington
+            supervised_by: Crispin Gardiner
+          - dates: 2001
+            title: MSc in Physics (First Class)
+            institution: University of Auckland
+            supervised_by: Joe Hope and Matthew Collett
+          - dates: 1998
+            title: BSc in Physics and Mathematics
+            institution: University of Auckland
+
+      - title: Fellowships and awards
+        entries:
+          - dates: 2026
+            title: Visiting Professor Fellowship
+            institution: Quantum Information Centre Sorbonne, Paris
+          - dates: 2018–2021
+            title: Marsden Fund grant
+            institution: Royal Society Te Apārangi
+          - dates: 2011–2016
+            title: Rutherford Discovery Fellowship
+            institution: Royal Society of New Zealand
+          - dates: 2011–2013
+            title: Marsden Fast-Start grant
+            institution: Royal Society of New Zealand
+          - dates: 2008–2010
+            title: Research Fellowship
+            institution: New Zealand Foundation for Research, Science and Technology
+          - dates: 2005–2007
+            title: Postdoctoral Fellowship
+            institution: University of Queensland
+          - dates: 2003–2005
+            title: Top Achiever Doctoral Scholarship
+            institution: Tertiary Education Commission
+          - dates: 1998
+            title: Senior Prizes in Physics and Mathematics
+            institution: University of Auckland
 
   # - title: Teaching
   #   layout: list
